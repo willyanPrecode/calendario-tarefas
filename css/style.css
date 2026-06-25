@@ -1,0 +1,112 @@
+/* Reset e Variáveis Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #050508;
+  --neon-green: #39ff14;
+  --neon-pink: #ff007f;
+  --neon-blue: #00f0ff;
+  --text-color: #ffffff;
+  --font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  overflow-x: hidden;
+}
+
+/* Seção Pong ocupando 100vh */
+#pong-section {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle, #101018 0%, #050508 100%);
+  border-bottom: 4px double var(--neon-pink);
+  padding: 20px;
+}
+
+/* Estilo Glitch */
+.glitch-container {
+  text-align: center;
+  margin-bottom: 15px;
+  z-index: 10;
+}
+
+.glitch-text {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--neon-blue);
+  text-shadow: 0 0 8px var(--neon-blue);
+  position: relative;
+  letter-spacing: 3px;
+}
+
+.instructions {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 5px;
+}
+
+.key {
+  background: #222;
+  border: 1px solid #555;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--neon-green);
+}
+
+/* Placar */
+#scoreboard {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 20px;
+  text-shadow: 0 0 10px var(--neon-green);
+  font-family: 'Courier New', Courier, monospace;
+  z-index: 10;
+}
+
+#player-score {
+  color: var(--neon-green);
+}
+
+#opponent-score {
+  color: var(--neon-pink);
+}
+
+.divider {
+  color: var(--text-color);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Canvas Wrapper e Canvas */
+.canvas-wrapper {
+  position: relative;
+  border: 4px solid var(--neon-green);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.3), inset 0 0 20px rgba(57, 255, 20, 0.1);
+  background-color: #000;
+  max-width: 100%;
+}
+
+canvas {
+  display: block;
+  background-color: #000;
+  max-width: 100%;
+  height: auto;
+}
