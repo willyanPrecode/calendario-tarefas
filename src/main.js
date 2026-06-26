@@ -1056,3 +1056,30 @@ async function init() {
 }
 
 init();
+
+function renderList(tasks) {
+  const container = document.getElementById('listContainer');
+  if (!tasks.length) {
+    container.innerHTML = '<p style="padding:20px;color:var(--muted)">Nenhuma tarefa encontrada.</p>';
+    return;
+  }
+
+  const html = `
+    <table class="task-list-table">
+      <thead>
+        <tr><th>Título</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr>
+      </thead>
+      <tbody>
+        ${tasks.map(t => `
+          <tr>
+            <td>${esc(t.title)}</td>
+            <td>${esc(t.responsible || '-')}</td>
+            <td>${fmt(t.start_date)}</td>
+            <td class="prio-cell bg-${t.priority}">${t.priority}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+  container.innerHTML = html;
+}
