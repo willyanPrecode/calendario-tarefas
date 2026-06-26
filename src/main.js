@@ -1056,3 +1056,20 @@ async function init() {
 }
 
 init();
+
+// --- INÍCIO LIST VIEW ---
+export function renderList(tasks) {
+    const container = document.getElementById('listContainer');
+    if (!tasks || tasks.length === 0) {
+        container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Nenhuma tarefa encontrada</div>';
+        return;
+    }
+    container.innerHTML = tasks.map(t => `
+        <div class="list-item">
+            <div class="prio-dot" style="background:var(--c-${t.priority})"></div>
+            <div class="title">${esc(t.title)}</div>
+            <div class="date">${fmt(t.due_date)}</div>
+        </div>
+    `).join('');
+}
+// --- FIM LIST VIEW ---
