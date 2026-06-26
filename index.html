@@ -89,6 +89,9 @@
     <button class="view-btn" data-view="week">Semana</button>
     <button class="view-btn active" data-view="month">Mês</button>
     <button class="view-btn" data-view="year">Ano</button>
+    <!-- PRECODE: início -->
+    <button class="view-btn" id="listToggleBtn">Lista</button>
+    <!-- PRECODE: fim -->
   </div>
   <button class="btn-sm" id="todayBtn">Hoje</button>
 </div>
@@ -107,7 +110,7 @@
   </select>
 </div>
 
-<div class="cal-wrap">
+<div class="cal-wrap" id="calendar-view">
   <div class="cal-head">
     <div class="cal-head-cell">Dom</div>
     <div class="cal-head-cell">Seg</div>
@@ -119,6 +122,10 @@
   </div>
   <div id="calGrid"></div>
 </div>
+
+<!-- PRECODE: início -->
+<div id="list-view" class="hidden"></div>
+<!-- PRECODE: fim -->
 
 <button class="fab" id="fabBtn">
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
