@@ -348,6 +348,11 @@ function setViewMode(mode) {
 }
 
 function render() {
+  if (currentView === 'list') {
+    renderList(filteredTasks);
+    return;
+  }
+
   const grid    = document.getElementById('calGrid');
   const calHead = document.querySelector('.cal-head');
   const wrap    = document.querySelector('.cal-wrap');
@@ -1056,3 +1061,20 @@ async function init() {
 }
 
 init();
+
+function renderList(tasks) {
+  const container = document.getElementById('list-view');
+  container.innerHTML = `
+    <div class="list-row list-header">
+      <div>Título</div><div>Responsável</div><div>Data</div><div>Prioridade</div>
+    </div>
+    ${tasks.map(t => `
+      <div class="list-row priority-${t.priority}">
+        <div>${esc(t.title)}</div>
+        <div>${esc(t.assigned_to || '-')}</div>
+        <div>${t.dueDate}</div>
+        <div>${esc(t.priority)}</div>
+      </div>
+    `).join('')}
+  `;
+}
