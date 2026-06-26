@@ -1056,3 +1056,43 @@ async function init() {
 }
 
 init();
+
+  export function renderList(tasks) {
+    const container = document.getElementById('listContainer');
+    if (tasks.length === 0) {
+      container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Nenhuma tarefa encontrada</div>';
+      return;
+    }
+    const html = `<table>
+      <thead><tr><th>Título</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr></thead>
+      <tbody>${tasks.map(t => `
+        <tr data-id="${t.id}" onclick="window.openTaskModal(${t.id})">
+          <td>${t.title.replace(/[&<>"']/g, '')}</td>
+          <td>${t.assigned_to || '-'}</td>
+          <td>${fmt(t.due_date)}</td>
+          <td><span class="list-prio" style="background:var(--c-${t.priority})"></span>${t.priority}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+    container.innerHTML = html;
+  }
+
+  export function renderList(tasks) {
+    const container = document.getElementById('listContainer');
+    if (tasks.length === 0) {
+      container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Nenhuma tarefa encontrada</div>';
+      return;
+    }
+    const html = `<table>
+      <thead><tr><th>Título</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr></thead>
+      <tbody>${tasks.map(t => `
+        <tr data-id="${t.id}" onclick="window.openTaskModal(${t.id})">
+          <td>${t.title.replace(/[&<>"']/g, '')}</td>
+          <td>${t.assigned_to || '-'}</td>
+          <td>${fmt(t.due_date)}</td>
+          <td><span class="list-prio" style="background:var(--c-${t.priority})"></span>${t.priority}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+    container.innerHTML = html;
+  }
