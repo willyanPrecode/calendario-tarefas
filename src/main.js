@@ -1056,3 +1056,34 @@ async function init() {
 }
 
 init();
+
+    const calWrap = document.querySelector('.cal-wrap');
+    const listView = document.querySelector('#list-view');
+    
+    if (window.viewMode === 'list') {
+        calWrap.classList.add('hidden');
+        listView.classList.remove('hidden');
+        renderList();
+        return;
+    } else {
+        calWrap.classList.remove('hidden');
+        listView.classList.add('hidden');
+    }
+
+const renderList = () => {
+    const listEl = document.getElementById('list-view');
+    const filtered = window.tasks.filter(t => {
+        const matchesSearch = t.title.toLowerCase().includes(document.getElementById('searchInput').value.toLowerCase());
+        const matchesPrio = !document.getElementById('priorityFilter').value || t.priority === document.getElementById('priorityFilter').value;
+        const matchesResp = !document.getElementById('responsibleFilter').value || t.responsible === document.getElementById('responsibleFilter').value;
+        return matchesSearch && matchesPrio && matchesResp;
+    });
+
+    listEl.innerHTML = filtered.map(t => `
+        <div class="list-item">
+            <div class="list-title">${esc(t.title)}</div>
+            <div class="list-date">${fmt(t.start_date)}</div>
+            <div class="list-prio" style="background:var(--c-${t.priority})">${t.priority}</div>
+        </div>
+    `).join('');
+};
