@@ -1056,3 +1056,68 @@ async function init() {
 }
 
 init();
+
+let currentView = 'calendar';
+
+export function toggleView() {
+    currentView = currentView === 'calendar' ? 'list' : 'calendar';
+    const cal = document.getElementById('cal-wrap'); // Ajuste conforme seu ID real
+    const list = document.getElementById('list-view');
+    if (currentView === 'list') {
+        cal.classList.add('hidden');
+        list.classList.remove('hidden');
+        renderListView(window.tasks);
+    } else {
+        cal.classList.remove('hidden');
+        list.classList.add('hidden');
+    }
+    return currentView;
+}
+
+export function renderListView(tasks) {
+    const tbody = document.getElementById('listBody');
+    tbody.innerHTML = tasks.map(t => `
+        <tr class="task-list-row">
+            <td>${esc(t.title)} ${t.recurrence !== 'none' ? '🔄' : ''}</td>
+            <td>${esc(t.responsible || '-')}</td>
+            <td>${fmt(t.start_date)}</td>
+            <td><span class="prio-badge" style="background:var(--c-${t.priority})">${t.priority}</span></td>
+        </tr>
+    `).join('');
+}
+
+export function toggleView() {
+    currentView = currentView === 'calendar' ? 'list' : 'calendar';
+    const cal = document.querySelector('.cal-wrap');
+    const list = document.getElementById('list-view');
+    const toggleBtn = document.getElementById('toggleViewBtn');
+    
+    if (currentView === 'list') {
+        cal.classList.add('hidden');
+        list.classList.remove('hidden');
+        toggleBtn.textContent = 'Calendário';
+        renderListView(window.tasks || []);
+    } else {
+        cal.classList.remove('hidden');
+        list.classList.add('hidden');
+        toggleBtn.textContent = 'Lista';
+    }
+    return currentView;
+}
+
+export function renderListView(tasks) {
+    const tbody = document.getElementById('listBody');
+    if (!tbody) return '';
+    const html = tasks.map(t => `
+        <tr class="task-list-row">
+            <td>${esc(t.title)} ${t.recurrence !== 'none' ? '🔄' : ''}</td>
+            <td>${esc(t.responsible || '-')}</td>
+            <td>${fmt(t.start_date)}</td>
+            <td><span class="prio-badge" style="background:var(--c-${t.priority})">${t.priority}</span></td>
+        </tr>
+    `).join('');
+    tbody.innerHTML = html;
+    return html;
+}
+
+document.getElementById('toggleViewBtn').addEventListener('click', toggleView);

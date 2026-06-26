@@ -89,8 +89,10 @@
     <button class="view-btn" data-view="week">Semana</button>
     <button class="view-btn active" data-view="month">Mês</button>
     <button class="view-btn" data-view="year">Ano</button>
+    <button class="view-btn" data-view="list">Lista</button>
   </div>
   <button class="btn-sm" id="todayBtn">Hoje</button>
+  <button class="btn-sm" id="toggleViewBtn">Lista</button>
 </div>
 
 <div class="filter-bar">
@@ -108,6 +110,20 @@
 </div>
 
 <div class="cal-wrap">
+  <section id="list-view" class="hidden">
+    <table class="task-list-table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Responsável</th>
+          <th>Data</th>
+          <th>Prioridade</th>
+        </tr>
+      </thead>
+      <tbody id="listBody"></tbody>
+    </table>
+  </section>
+
   <div class="cal-head">
     <div class="cal-head-cell">Dom</div>
     <div class="cal-head-cell">Seg</div>
