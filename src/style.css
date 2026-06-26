@@ -80,6 +80,15 @@ body{
 .filter-bar #priorityFilter,.filter-bar #responsibleFilter{flex:0 0 200px;cursor:pointer}
 
 /* ── Calendar ── */
+.task-list-table{width:100%;border-collapse:collapse;margin-top:10px;background:var(--surface);border-radius:12px;overflow:hidden}
+.task-list-table th,.task-list-table td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+.task-list-table th{color:var(--muted);font-weight:600}
+.task-list-table .prio-cell{width:100px;font-weight:700}
+.bg-baixa{color:var(--c-baixa)}
+.bg-media{color:var(--c-media)}
+.bg-alta{color:var(--c-alta)}
+.bg-muito-alta{color:var(--c-muito-alta)}
+
 .cal-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden}
 
 .cal-head{
