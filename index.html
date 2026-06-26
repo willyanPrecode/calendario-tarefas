@@ -89,6 +89,7 @@
     <button class="view-btn" data-view="week">Semana</button>
     <button class="view-btn active" data-view="month">Mês</button>
     <button class="view-btn" data-view="year">Ano</button>
+    <button class="view-btn" onclick="setView('list')">Lista</button>
   </div>
   <button class="btn-sm" id="todayBtn">Hoje</button>
 </div>
@@ -118,6 +119,10 @@
     <div class="cal-head-cell">Sáb</div>
   </div>
   <div id="calGrid"></div>
+</div>
+
+<div id="list-view" class="hidden"></div>
+
 </div>
 
 <button class="fab" id="fabBtn">

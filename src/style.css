@@ -81,6 +81,13 @@ body{
 
 /* ── Calendar ── */
 .cal-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.list-view{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px}
+.list-item{display:grid;grid-template-columns:1fr 120px 100px;padding:12px;border-bottom:1px solid var(--border);align-items:center}
+.list-item:last-child{border-bottom:none}
+.list-title{font-weight:600;font-size:14px}
+.list-date{font-size:12px;color:var(--muted)}
+.list-prio{font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;text-align:center}
+
 
 .cal-head{
   display:grid;grid-template-columns:repeat(7,1fr);
