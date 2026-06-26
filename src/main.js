@@ -1056,3 +1056,24 @@ async function init() {
 }
 
 init();
+
+export function renderList(tasks) {
+  if (tasks.length === 0) return '<p style="padding:20px;text-align:center;color:var(--muted)">Nenhuma tarefa encontrada.</p>';
+  
+  let html = `<table class="task-list-table">
+    <thead><tr><th>Título</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr></thead>
+    <tbody>`;
+  
+  tasks.sort((a, b) => new Date(a.end_date) - new Date(b.end_date)).forEach(t => {
+    const dateStr = (t.recurrence && t.recurrence.type !== 'none') ? 'Recorrente' : fmt(t.end_date);
+    html += `<tr>
+      <td>${esc(t.title)}</td>
+      <td>${esc(t.responsible || '-')}</td>
+      <td>${dateStr}</td>
+      <td><span class="badge-prio" style="background:var(--c-${t.priority})">${t.priority}</span></td>
+    </tr>`;
+  });
+  
+  html += `</tbody></table>`;
+  return html;
+}
