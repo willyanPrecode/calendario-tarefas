@@ -1,5 +1,7 @@
 import './style.css';
 import { sb } from './supabaseClient.js';
+import { renderList } from './renderList.js';
+
 
 const COLORS = { 'baixa':'#10B981','media':'#3B82F6','alta':'#F59E0B','muito-alta':'#EF4444' };
 const PLABEL = { 'baixa':'Baixa','media':'Média','alta':'Alta','muito-alta':'Muito Alta' };
@@ -348,6 +350,17 @@ function setViewMode(mode) {
 }
 
 function render() {
+  const calWrap = document.querySelector('.cal-wrap');
+  const listContainer = document.getElementById('listContainer');
+
+  calWrap.classList.toggle('hidden', viewMode === 'list');
+  listContainer.classList.toggle('hidden', viewMode !== 'list');
+
+  if (viewMode === 'list') {
+    renderList(filteredTasks);
+    return;
+  }
+
   const grid    = document.getElementById('calGrid');
   const calHead = document.querySelector('.cal-head');
   const wrap    = document.querySelector('.cal-wrap');
@@ -1056,3 +1069,12 @@ async function init() {
 }
 
 init();
+
+document.querySelectorAll('.view-switch button').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    viewMode = e.target.dataset.view;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    render();
+  });
+});

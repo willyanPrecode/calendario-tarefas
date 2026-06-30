@@ -312,3 +312,5 @@ body{
 .pop-btn:hover{background:var(--surface2);color:var(--text)}
 .pop-btn.del{color:#EF4444}
 .pop-btn.del:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}
+
+let viewMode = 'calendar';
